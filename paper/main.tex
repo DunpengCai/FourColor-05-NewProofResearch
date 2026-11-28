@@ -3,13 +3,13 @@
 \usepackage{amsmath,amssymb,lmodern}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\title{Boundary replacement and deletion rules for four-colour research in Lean}
+\title{Local mechanisms for four-colour research in Lean}
 \date{28 November 2026}
 \begin{document}
 \maketitle
 \begin{center}\textbf{PARTIAL research result}\end{center}
 \begin{abstract}
-We verify a finite boundary-extension checker and prove that a passing comparison validates replacement inside any graph with a stated separator. We also verify two vertex deletion rules and their joint consequences for deletion-minimal counterexamples. Finite examples isolate a limitation of these rules. The work constructs a local proof kernel with no existing four-colour endpoint in its source imports. The global geometric target remains open here.
+We verify a finite boundary-extension checker and prove that a passing comparison validates replacement inside any graph with a stated separator. We verify two vertex deletion rules, a two-colour swap, and necessary local conditions for deletion-minimal counterexamples. Finite examples isolate a limitation of these rules. The work constructs a local proof kernel with no existing four-colour endpoint in its source imports. The global geometric target remains open here.
 \end{abstract}
 \section{Target and relation to previous work}
 The global target quantifies over every finite simple graph with a drawing by
@@ -50,7 +50,7 @@ If the colours seen by a deleted vertex in a colouring of its deletion
 fit in a set of size at most three, some colour is available for restoration.
 Degree at most three guarantees this bound for every colouring.
 If distinct vertices have equal open neighbourhoods, they are nonadjacent,
-and folding one onto the other defines a graph homomorphism that fixes every
+and folding one onto the other, a special case of an open-neighbourhood fold \cite{kozlov}, defines a graph homomorphism that fixes every
 surviving vertex. Four-colourability is therefore invariant under deleting
 one of these twins. Deletion decreases finite vertex count and inherits a
 plane drawing by restriction. A deletion-minimal non-four-colourable graph
@@ -64,16 +64,34 @@ Python script checks explicit integer straight-line drawings. These
 geometric checks are external diagnostics and the finite Lean declarations
 state only the verified adjacency, degree, and twin facts.
 
+\paragraph{3.3. A verified two-colour swap.}
+In the deletion, choose colours $a$ and $b$. A set closed under adjacency
+in their induced subgraph can be swapped while retaining properness.
+If the neighbours of colour $a$ lie inside the set and the neighbours of
+colour $b$ lie outside it, the restored vertex receives $a$. For a marked
+pair with unique colours among the neighbours, absence of a two-colour
+path is equivalent to existence of such a separating closed set.
+Consequently any non-four-colourable graph would have such a path for each
+eligible pair in every proper colouring of its deletion.
+
+The antiprism example has a deletion colouring in which the four
+neighbour colours all occur. Lean checks a singleton swap that makes
+a colour available. An exhaustive external run finds 264 proper
+colourings of the seven remaining vertices. In the 96 that use all
+four neighbour colours, at least one eligible pair admits a swap.
+This count concerns the single specified graph and vertex.
+
 \section{Trusted basis and open goal}
 The manifest links the numbered results to complete Lean names. The
 accompanying audit independently lists theorem axioms and traverses the
 private declaration environment to check for old proof dependencies.
 The local results leave the covering step open. An independent proof
 must rule out every remaining planar minimal counterexample, by a
-verified covering argument or another global method. The examples show
-why the two verified deletion rules alone do not give that covering.
+verified covering argument or another global method. The examples delimit the verified local results. A covering theorem for the swap rule remains open.
 
 \bibliographystyle{plainurl}
 \bibliography{references}
 \end{document}
+
+
 

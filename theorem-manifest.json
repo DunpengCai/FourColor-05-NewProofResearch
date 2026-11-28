@@ -6,7 +6,9 @@
     "FourColorNewProof.ExtensionChecker",
     "FourColorNewProof.Replacement",
     "FourColorNewProof.Minimality",
-    "FourColorNewProof.Examples"
+    "FourColorNewProof.Examples",
+    "FourColorNewProof.KempeConnectivity",
+    "FourColorNewProof.KempeWitness"
   ],
   "replayModules": [
     "FourColorNewProof.ExtensionChecker",
@@ -14,14 +16,18 @@
     "FourColorNewProof.Deletion",
     "FourColorNewProof.Geometry",
     "FourColorNewProof.Minimality",
-    "FourColorNewProof.Examples"
+    "FourColorNewProof.Examples",
+    "FourColorNewProof.KempeLocal",
+    "FourColorNewProof.KempeConnectivity",
+    "FourColorNewProof.KempeWitness"
   ],
   "cacheModules": [
     "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
     "Mathlib.Data.Fintype.Pi",
     "Mathlib.Data.Fintype.Card",
     "Mathlib.Topology.Path",
-    "Mathlib.Tactic.FinCases"
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
   ],
   "runExperiment": false,
   "forbiddenModules": "^(FourColor|FourColorStudy|FourColorInsight|FourColorStrengthening|FourColorAudit|FourColorBridge|Solution|Challenge)(\\.|$)",
@@ -140,6 +146,69 @@
       "module": "FourColorNewProof.Examples",
       "name": "FourColorNewProof.twoByFour_twins_with_four_neighbours",
       "source": "FourColorNewProof/Examples.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorNewProof.KempeLocal",
+      "name": "FourColorNewProof.kempe_swap_on",
+      "source": "FourColorNewProof/KempeLocal.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorNewProof.KempeLocal",
+      "name": "FourColorNewProof.restore_of_kempe_swap",
+      "source": "FourColorNewProof/KempeLocal.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorNewProof.KempeConnectivity",
+      "name": "FourColorNewProof.not_reachable_iff_kempe_cut",
+      "source": "FourColorNewProof/KempeConnectivity.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorNewProof.KempeConnectivity",
+      "name": "FourColorNewProof.restore_of_missing_bicoloured_path",
+      "source": "FourColorNewProof/KempeConnectivity.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorNewProof.KempeConnectivity",
+      "name": "FourColorNewProof.bicoloured_path_of_noncolorable",
+      "source": "FourColorNewProof/KempeConnectivity.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorNewProof.KempeWitness",
+      "name": "FourColorNewProof.witness_uses_every_neighbour_colour",
+      "source": "FourColorNewProof/KempeWitness.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.3",
+      "module": "FourColorNewProof.KempeWitness",
+      "name": "FourColorNewProof.antiprism_restores_via_kempe",
+      "source": "FourColorNewProof/KempeWitness.lean",
       "type_record": "declaration-audit.ndjson",
       "transitive_record": "proof-dependencies.ndjson",
       "verification": "pending_clean_run"
