@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\title{Boundary replacement and deletion rules for four-colour research in Lean}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{center}\textbf{PARTIAL research result}\end{center}
+\begin{abstract}
+We verify a finite boundary-extension checker and prove that a passing comparison validates replacement inside any graph with a stated separator. We also verify two vertex deletion rules and their joint consequences for deletion-minimal counterexamples. Finite examples isolate a limitation of these rules. The work constructs a local proof kernel with no existing four-colour endpoint in its source imports. The global geometric target remains open here.
+\end{abstract}
+\section{Target and relation to previous work}
+The global target quantifies over every finite simple graph with a drawing by
+noncrossing injective arcs in the real plane. It includes the empty graph,
+isolated vertices, and disconnected graphs. Our specification and restriction
+of a drawing along an injective graph homomorphism adapt the corresponding
+definitions in FourColorStudy \cite{study}. The proof of the historical
+four-colour result relies on reducibility and unavoidability \cite{rsst,gonthier}.
+We verify local rules with Mathlib \cite{mathlib} and audit whether their
+declaration dependencies use an existing four-colour proof.
+
+\section{Boundary checker and arbitrary exterior}
+For a graph $H$ with labelled boundary $b:I\to V(H)$ let $E_H(b,\beta)$
+state that $\beta:I\to\mathrm{Fin}(4)$ is the restriction of a proper colouring.
+\paragraph{2.1. Exact finite comparison.}
+The executable checker enumerates possible colourings and possible boundary
+assignments using finite instances. A comparison of a proposed smaller piece
+$S$ and an original piece $H$ returns true exactly when
+\[
+ \forall\beta:I\to\mathrm{Fin}(4),\quad E_S(b_S,\beta)\ \Longrightarrow\
+ E_H(b_H,\beta).
+\]
+The theorem identifies the meaning of finite Boolean computation through
+Lean's decision procedures. It has no hypothesis about which boundary
+colours happen to extend.
+\paragraph{2.2. Exterior preservation.}
+Suppose that the induced pieces on $A$ and $B$ cover a host graph, and each
+edge is contained in at least one of them. Their labelled seam is $A\cap B$.
+If the colouring of the exterior $B$ extends to $S$ and the comparison
+passes, the host can be coloured with every exterior vertex retaining its
+original colour. Take the original inside witness from the comparison and
+use agreement on the seam. The theorem allows arbitrary exteriors.
+\input{figures/flow.tex}
+
+\section{Deletion and local obstructions}
+\paragraph{3.1. Two deletion rules.}
+If the colours seen by a deleted vertex in a colouring of its deletion
+fit in a set of size at most three, some colour is available for restoration.
+Degree at most three guarantees this bound for every colouring.
+If distinct vertices have equal open neighbourhoods, they are nonadjacent,
+and folding one onto the other defines a graph homomorphism that fixes every
+surviving vertex. Four-colourability is therefore invariant under deleting
+one of these twins. Deletion decreases finite vertex count and inherits a
+plane drawing by restriction. A deletion-minimal non-four-colourable graph
+has minimum degree at least four and has no distinct open twins.
+\paragraph{3.2. Finite examples.}
+A Lean decision proof checks that the square antiprism graph is
+four-regular and has no distinct open twins. A second decision proof checks
+that the two-vertex part of $K_{2,4}$ has twins of degree four. This shows
+where the twin rule applies beyond the degree bound. The supplementary
+Python script checks explicit integer straight-line drawings. These
+geometric checks are external diagnostics and the finite Lean declarations
+state only the verified adjacency, degree, and twin facts.
+
+\section{Trusted basis and open goal}
+The manifest links the numbered results to complete Lean names. The
+accompanying audit independently lists theorem axioms and traverses the
+private declaration environment to check for old proof dependencies.
+The local results leave the covering step open. An independent proof
+must rule out every remaining planar minimal counterexample, by a
+verified covering argument or another global method. The examples show
+why the two verified deletion rules alone do not give that covering.
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+\end{document}
+

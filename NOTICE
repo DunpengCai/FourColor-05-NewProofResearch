@@ -1,0 +1,2 @@
+The definition of the plane drawing and injective restriction lemma in FourColorNewProof/Geometry.lean adapt FourColorStudy/GraphTarget.lean from FourColorStudy commit aef0979891997ebd3be6a6b8de81eba5ae83a4e5, by DunpengCai. No historical four-colour endpoint or proof module is imported. See SOURCE_ORIGIN.md.
+

@@ -1,0 +1,148 @@
+{
+  "library": "FourColorNewProof",
+  "repo": "FourColor-05-NewProofResearch",
+  "targets": [
+    "FourColorNewProof",
+    "FourColorNewProof.ExtensionChecker",
+    "FourColorNewProof.Replacement",
+    "FourColorNewProof.Minimality",
+    "FourColorNewProof.Examples"
+  ],
+  "replayModules": [
+    "FourColorNewProof.ExtensionChecker",
+    "FourColorNewProof.Replacement",
+    "FourColorNewProof.Deletion",
+    "FourColorNewProof.Geometry",
+    "FourColorNewProof.Minimality",
+    "FourColorNewProof.Examples"
+  ],
+  "cacheModules": [
+    "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Topology.Path",
+    "Mathlib.Tactic.FinCases"
+  ],
+  "runExperiment": false,
+  "forbiddenModules": "^(FourColor|FourColorStudy|FourColorInsight|FourColorStrengthening|FourColorAudit|FourColorBridge|Solution|Challenge)(\\.|$)",
+  "forbiddenDeclarations": "^(FourColor|FourColorStudy|Solution|Challenge)(\\.|$)",
+  "theorems": [
+    {
+      "paper": "2.1",
+      "module": "FourColorNewProof.ExtensionChecker",
+      "name": "FourColorNewProof.checkExtension_iff",
+      "source": "FourColorNewProof/ExtensionChecker.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "2.1",
+      "module": "FourColorNewProof.ExtensionChecker",
+      "name": "FourColorNewProof.checkReplacement_iff",
+      "source": "FourColorNewProof/ExtensionChecker.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "2.2",
+      "module": "FourColorNewProof.Replacement",
+      "name": "FourColorNewProof.replaceWithExterior_of_check",
+      "source": "FourColorNewProof/Replacement.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorNewProof.Deletion",
+      "name": "FourColorNewProof.OpenTwins.colorable_iff",
+      "source": "FourColorNewProof/Deletion.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorNewProof.Deletion",
+      "name": "FourColorNewProof.OpenTwins.fold_of_ne",
+      "source": "FourColorNewProof/Deletion.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorNewProof.Deletion",
+      "name": "FourColorNewProof.restore_of_three_neighbour_colours",
+      "source": "FourColorNewProof/Deletion.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorNewProof.Minimality",
+      "name": "FourColorNewProof.restore_of_three_neighbours",
+      "source": "FourColorNewProof/Minimality.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorNewProof.Minimality",
+      "name": "FourColorNewProof.deletionMinimal_local_obstructions",
+      "source": "FourColorNewProof/Minimality.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorNewProof.Minimality",
+      "name": "FourColorNewProof.without_card_lt",
+      "source": "FourColorNewProof/Minimality.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.1",
+      "module": "FourColorNewProof.Geometry",
+      "name": "FourColorNewProof.without_isPlaneEmbeddable",
+      "source": "FourColorNewProof/Geometry.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.2",
+      "module": "FourColorNewProof.Examples",
+      "name": "FourColorNewProof.antiprism_four_neighbours",
+      "source": "FourColorNewProof/Examples.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.2",
+      "module": "FourColorNewProof.Examples",
+      "name": "FourColorNewProof.antiprism_no_open_twins",
+      "source": "FourColorNewProof/Examples.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    },
+    {
+      "paper": "3.2",
+      "module": "FourColorNewProof.Examples",
+      "name": "FourColorNewProof.twoByFour_twins_with_four_neighbours",
+      "source": "FourColorNewProof/Examples.lean",
+      "type_record": "declaration-audit.ndjson",
+      "transitive_record": "proof-dependencies.ndjson",
+      "verification": "pending_clean_run"
+    }
+  ]
+}
